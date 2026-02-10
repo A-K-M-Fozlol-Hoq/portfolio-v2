@@ -77,19 +77,50 @@ const Contact = () => {
 
           <SlideInRight>
             <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-500">
+                This contact form is temporarily unavailable. Please email me directly at{" "}
+                <a
+                  href="mailto:akmfozlolhoq@gmail.com"
+                  className="font-medium underline underline-offset-4"
+                >
+                  akmfozlolhoq@gmail.com
+                </a>
+                .
+              </div>
               <div>
                 <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
-                <input type="text" id="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors" placeholder="Your name" />
+                <input type="text" id="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} disabled className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground opacity-60 cursor-not-allowed" placeholder="Your name" />
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
-                <input type="email" id="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors" placeholder="your@email.com" />
+                <input type="email" id="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} disabled className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground opacity-60 cursor-not-allowed" placeholder="your@email.com" />
               </div>
               <div>
                 <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
-                <textarea id="message" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} required rows={5} className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Tell me about your project..." />
+                <textarea id="message" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} disabled rows={5} className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground opacity-60 cursor-not-allowed resize-none" placeholder="Tell me about your project..." />
               </div>
-              <Button type="submit" variant="hero" size="lg" className="w-full"><Send size={18} />Send Message</Button>
+              <div className="space-y-2">
+                <Button
+                  type="button"
+                  variant="hero"
+                  size="lg"
+                  className="w-full cursor-not-allowed opacity-70"
+                  disabled
+                >
+                  <Send size={18} />
+                  Send Message (Temporarily Unavailable)
+                </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  You can still reach me anytime at{" "}
+                  <a
+                    href="mailto:akmfozlolhoq@gmail.com"
+                    className="font-medium underline underline-offset-4"
+                  >
+                    akmfozlolhoq@gmail.com
+                  </a>
+                  .
+                </p>
+              </div>
             </form>
           </SlideInRight>
         </div>
