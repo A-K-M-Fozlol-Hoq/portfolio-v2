@@ -2,7 +2,7 @@ export const projects = [
   {
     id: "edusprinta",
     title: "Edusprinta",
-    subtitle: "Founder & CEO",
+    subtitle: "Founder & Programmer",
     description:
       "AI-powered personalized learning platform with daily lessons, smart quizzes, and progress tracking. Helps students master any topic with bite-sized content tailored to their level.",
     fullDescription: `Edusprinta is a personalized learning platform that revolutionizes the way people learn. The platform uses AI to generate customized study plans, daily lessons, and smart quizzes tailored to each user's learning style and goals.
@@ -100,7 +100,7 @@ FeedBoss learns your style and generates on-brand, scroll-stopping visuals to bo
   },
   {
     id: "bizreply",
-    title: "BizReply.com",
+    title: "BizReply.co",
     subtitle: "Team Contributor",
     description:
       "AI social post finder & replier that promotes your brand. Finds ideal posts on social media based on keywords and writes AI replies that naturally mention your brand.",
@@ -142,7 +142,7 @@ FeedBoss learns your style and generates on-brand, scroll-stopping visuals to bo
       "Advanced filtering",
     ],
     tech: ["React", "Node.js", "MongoDB", "Twitter API", "Reddit API", "OpenAI"],
-    link: "https://bizreply.com",
+    link: "https://BizReply.co",
     isOwn: false,
     gradient: "from-blue-500/20 to-violet-500/20",
     image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&h=500&fit=crop",
@@ -190,18 +190,19 @@ Turn passive viewers into active participants with face & voice recordings that 
     tech: ["React", "Node.js", "AWS Lambda", "MongoDB", "AI/ML", "S3"],
     link: "https://mailtoon.io",
     isOwn: false,
+    isDiscontinued: true,
     gradient: "from-purple-500/20 to-pink-500/20",
     image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=500&fit=crop",
   },
   {
-    id: "tweetsy",
-    title: "Tweetsy.io",
+    id: "TopSlice",
+    title: "TopSlice.io",
     subtitle: "Team Contributor",
     description:
       "Complete Twitter growth platform with content ideas, tweet scheduling, automated welcome messages, advanced analytics, and audience engagement tools.",
     fullDescription: `**⚠️ Note: This product is no longer actively maintained by the company.**
 
-Tweetsy was the ultimate Twitter growth solution. It was an all-inclusive platform designed to help users generate engaging content, grow their audience, monetize their following, and attract new opportunities.
+TopSlice was the ultimate Twitter growth solution. It was an all-inclusive platform designed to help users generate engaging content, grow their audience, monetize their following, and attract new opportunities.
 
 **Platform Features:**
 
@@ -238,7 +239,7 @@ Find detailed analytics of every action you take on Twitter. Starting from engag
       "Growth tools",
     ],
     tech: ["React", "Node.js", "MongoDB", "Twitter API", "Socket.IO", "Cron Jobs"],
-    link: "https://tweetsy.io",
+    link: "https://TopSlice.io",
     isOwn: false,
     isDiscontinued: true,
     gradient: "from-sky-500/20 to-indigo-500/20",

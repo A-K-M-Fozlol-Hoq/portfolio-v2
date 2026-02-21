@@ -20,7 +20,7 @@ const Index = () => {
         />
         <meta
           name="keywords"
-          content="A.K.M Fozlol Hoq, Full-Stack Developer, MERN Stack, React, Node.js, MongoDB, Software Engineer, Edusprinta, Tweetsy"
+          content="A.K.M Fozlol Hoq, Full-Stack Developer, MERN Stack, React, Node.js, MongoDB, Software Engineer, Edusprinta, TopSlice"
         />
         <meta property="og:title" content="A.K.M Fozlol Hoq | Full-Stack Developer" />
         <meta

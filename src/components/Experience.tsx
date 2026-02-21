@@ -4,7 +4,7 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from "./ScrollReveal";
 const experiences = [
   {
     company: "Edusprinta",
-    role: "Founder & CEO",
+    role: "Founder & Programmer",
     type: "Full-time",
     period: "Dec 2025 - Present",
     duration: "Current",
@@ -18,7 +18,7 @@ const experiences = [
     current: true,
   },
   {
-    company: "Tweetsy",
+    company: "TopSlice",
     role: "Software Engineer",
     type: "Full-time",
     period: "Nov 2022 - Nov 2025",
@@ -26,14 +26,14 @@ const experiences = [
     location: "Dhaka, Bangladesh",
     description: [
       "Built MailToon.io from scratch - an AI-powered personalized video outreach platform",
-      "Contributed to BizReply.com - AI social post finder & replier for brand promotion",
-      "Developed core features for Tweetsy.io Twitter growth platform",
+      "Contributed to BizReply.co - AI social post finder & replier for brand promotion",
+      "Developed core features for TopSlice.io Twitter growth platform",
       "Worked on multiple concurrent projects with high-quality code standards",
     ],
     current: false,
   },
   {
-    company: "Tweetsy",
+    company: "TopSlice",
     role: "Software Engineer Intern",
     type: "Internship",
     period: "Aug 2022 - Oct 2022",

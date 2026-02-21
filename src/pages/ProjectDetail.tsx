@@ -5,6 +5,20 @@ import { projects } from "@/data/projects";
 import { Helmet } from "react-helmet-async";
 import { ScrollReveal, FadeIn } from "@/components/ScrollReveal";
 
+/** Parses **bold** markdown in text and returns React nodes */
+const parseInlineBold = (text: string) => {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="text-foreground font-semibold">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+};
+
 const ProjectDetail = () => {
   const { id } = useParams();
   const project = projects.find((p) => p.id === id);
@@ -111,12 +125,16 @@ const ProjectDetail = () => {
                       if (paragraph.startsWith('- ')) {
                         return (
                           <li key={index} className="ml-4 mb-1">
-                            {paragraph.substring(2)}
+                            {parseInlineBold(paragraph.substring(2))}
                           </li>
                         );
                       }
                       if (paragraph.trim()) {
-                        return <p key={index} className="mb-4">{paragraph}</p>;
+                        return (
+                          <p key={index} className="mb-4">
+                            {parseInlineBold(paragraph)}
+                          </p>
+                        );
                       }
                       return null;
                     })}

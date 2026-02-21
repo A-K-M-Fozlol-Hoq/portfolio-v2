@@ -52,11 +52,11 @@ const About = () => {
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 At <span className="text-primary">Omnihouse UK</span>, I contributed to modernizing real-estate workflows. 
-                Later at <span className="text-primary">Tweetsy</span>, I helped build AI-powered automation 
+                Later at <span className="text-primary">TopSlice</span>, I helped build AI-powered automation
                 and marketing tools for small businesses.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Now, I'm channeling my experience into <span className="text-primary">Edusprinta</span>, 
+                Now, I'm channeling my experience into <span className="text-primary">Edusprinta</span>,
                 an AI-driven learning platform I founded to make education more personalized, 
                 accessible, and future-ready.
               </p>
