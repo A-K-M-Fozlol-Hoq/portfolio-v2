@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Legacy Cloudflare Pages project. The name is the subdomain:
+  // https://fazlul.pages.dev
+  // Deploy with: npm run deploy
+  // That runs `wrangler pages deploy`, which publishes to Pages.
+  "name": "fazlul",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-12"
+}
