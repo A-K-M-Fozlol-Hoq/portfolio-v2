@@ -40,10 +40,10 @@ const Hero = () => {
 
             <motion.h1
               {...rise(0.08)}
-              className="mt-7 text-balance font-display text-[clamp(2.9rem,7.4vw,5.75rem)] leading-[0.98] tracking-[-0.02em]"
+              className="mt-7 text-balance font-display text-[clamp(2.9rem,6.6vw,5.25rem)] leading-[0.98] tracking-[-0.02em]"
             >
-              I run three software companies and{" "}
-              <em className="text-primary">still write the code.</em>
+              Building and running{" "}
+              <em className="text-primary">three software companies.</em>
             </motion.h1>
 
             <motion.p

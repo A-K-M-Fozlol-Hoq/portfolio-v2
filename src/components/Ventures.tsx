@@ -11,8 +11,8 @@ const Ventures = () => {
       id="ventures"
       index="01"
       label="Ventures"
-      title="Three products. I lead all of them."
-      lead="I set the direction for each one and stay hands-on with the product."
+      title="Three products."
+      lead="An AI study planner, testimonial software, and DM automation for Instagram and Facebook."
     >
       <div className="space-y-6 md:space-y-8">
         {ventures.map((venture, i) => (
