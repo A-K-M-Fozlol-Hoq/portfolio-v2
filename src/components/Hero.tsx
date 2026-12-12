@@ -1,138 +1,140 @@
-import { ArrowDown, Github, Linkedin, Mail, Download } from "lucide-react";
-import { Button } from "./ui/button";
 import { motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { facts, profile, ventures } from "@/data/site";
+import { EASE } from "./Reveal";
+
+// Small helper: the same "fade in and rise" animation, started a little later each time.
+// Giving each element a slightly bigger delay makes the hero appear in sequence.
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: EASE },
+});
+
+const socials = [
+  { label: "LinkedIn", href: profile.links.linkedin, icon: Linkedin },
+  { label: "GitHub", href: profile.links.github, icon: Github },
+  { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
+];
 
 const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-hero">
-      {/* Background glow effect */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-glow opacity-60 animate-pulse-glow" />
-      
-      {/* Grid pattern overlay */}
-      <div 
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
-                           linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }}
-      />
+    <section id="top" className="relative overflow-hidden">
+      {/* Decorative background: a dot pattern and a soft glow. Hidden from screen readers. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="bg-dots absolute inset-0" />
+        <div className="absolute -top-40 right-[-30%] size-[22rem] rounded-full bg-primary/15 blur-[100px] md:-top-48 md:right-[-12%] md:size-[40rem] md:blur-[130px]" />
+      </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Greeting */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary/50 mb-8"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-sm text-muted-foreground font-mono">Available for opportunities</span>
-          </motion.div>
+      <div className="container-page relative pb-16 pt-32 md:pb-20 md:pt-44">
+        <div className="grid items-end gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* Left: who I am */}
+          <div className="lg:col-span-7">
+            <motion.p {...rise(0)} className="eyebrow inline-flex items-center gap-3">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-primary" />
+              </span>
+              Founder · CEO · Full-stack engineer
+            </motion.p>
 
-          {/* Main heading */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
-          >
-            Hi, I'm{" "}
-            <span className="text-gradient">A.K.M Fozlol Hoq</span>
-          </motion.h1>
+            <motion.h1
+              {...rise(0.08)}
+              className="mt-7 text-balance font-display text-[clamp(2.9rem,7.4vw,5.75rem)] leading-[0.98] tracking-[-0.02em]"
+            >
+              I run three software companies and{" "}
+              <em className="text-primary">still write the code.</em>
+            </motion.h1>
 
-          {/* Subtitle */}
-          <motion.p 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl md:text-2xl text-muted-foreground mb-4 font-light"
-          >
-            Full-Stack Developer & Founder
-          </motion.p>
+            <motion.p
+              {...rise(0.16)}
+              className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl"
+            >
+              I'm <span className="text-foreground">{profile.name}</span>, a full-stack engineer
+              from Dhaka. I lead Edusprinta, Prooflet and DMWing, and I've been building
+              AI-powered SaaS products since 2021.
+            </motion.p>
 
-          {/* Description */}
-          <motion.p 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
-          >
-            Building scalable web applications with the MERN stack. 
-            3+ years of experience crafting products that matter. 
-            Founder of{" "}
-            <span className="text-primary font-medium">Edusprinta</span>.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-          >
-            <Button variant="hero" size="lg" asChild>
-              <a href="#projects">View My Work</a>
-            </Button>
-            <Button variant="glow" size="lg" asChild>
-              <a href="#contact">Get in Touch</a>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
+            <motion.div {...rise(0.24)} className="mt-10 flex flex-wrap items-center gap-3">
               <a
-                href="https://docs.google.com/document/d/1DKkdi_TKyor1Z1nFuPTxJPW_wcTNqY0RdsP7BAD6UCE/edit?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#ventures"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.95rem] font-medium text-background transition-colors hover:bg-foreground/85"
               >
-                <Download size={18} />
-                Download Resume
+                See what I'm building
+                <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
               </a>
-            </Button>
-          </motion.div>
+              <a
+                href="#contact"
+                className="inline-flex h-12 items-center rounded-full border border-border px-6 text-[0.95rem] font-medium transition-colors hover:border-foreground/40 hover:bg-secondary"
+              >
+                Get in touch
+              </a>
 
-          {/* Social Links */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex items-center justify-center gap-4"
-          >
-            <a
-              href="https://github.com/A-K-M-Fozlol-Hoq"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full border border-border bg-secondary/50 text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/akmfozlolhoq/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full border border-border bg-secondary/50 text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="mailto:akmfozlolhoq@gmail.com"
-              className="p-3 rounded-full border border-border bg-secondary/50 text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300"
-            >
-              <Mail size={20} />
-            </a>
-          </motion.div>
+              <div className="ml-1 flex items-center gap-1">
+                {socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  >
+                    <social.icon size={18} />
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right: the three companies, each a link to the live product */}
+          <motion.aside {...rise(0.3)} className="lg:col-span-5" aria-label="Companies I lead">
+            <div className="rounded-3xl border border-border bg-card/70 p-2 shadow-[0_30px_80px_-40px_hsl(var(--foreground)/0.35)] backdrop-blur">
+              <p className="eyebrow px-4 pb-2 pt-3">Currently leading</p>
+              <ul>
+                {ventures.map((venture) => (
+                  <li key={venture.id} className={`tint-${venture.id}`}>
+                    <a
+                      href={venture.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-4 rounded-2xl px-4 py-4 transition-colors hover:bg-secondary"
+                    >
+                      <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-[hsl(var(--tint)/0.14)] font-display text-2xl leading-none text-[hsl(var(--tint))]">
+                        {venture.name.charAt(0)}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-base font-medium">{venture.name}</span>
+                        <span className="block truncate text-sm text-muted-foreground">
+                          {venture.role} · {venture.domain}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={18}
+                        className="shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.aside>
         </div>
 
-        {/* Scroll indicator */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-float"
+        {/* Quick facts */}
+        <motion.dl
+          {...rise(0.42)}
+          className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-10 md:mt-24 md:grid-cols-4"
         >
-          <a href="#about" className="text-muted-foreground hover:text-primary transition-colors">
-            <ArrowDown size={24} />
-          </a>
-        </motion.div>
+          {facts.map((fact) => (
+            // The label (dt) comes first in the HTML because that is the correct order
+            // for a description list. "order" only changes what you see: number on top.
+            <div key={fact.label} className="flex flex-col">
+              <dt className="order-2 mt-3 text-sm leading-snug text-muted-foreground">{fact.label}</dt>
+              <dd className="order-1 font-display text-5xl leading-none md:text-6xl">{fact.value}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );

@@ -9,14 +9,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_4px_20px_hsl(175_85%_50%/0.3)] hover:shadow-[0_0_60px_hsl(175_85%_50%/0.2)]",
+        default: "bg-foreground text-background hover:bg-foreground/85",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-border bg-transparent text-foreground hover:bg-secondary hover:border-primary/50",
+        outline: "border border-border bg-transparent text-foreground hover:bg-secondary hover:border-foreground/30",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "text-foreground hover:bg-secondary hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-gradient-to-r from-[hsl(175,85%,50%)] to-[hsl(190,90%,45%)] text-[hsl(220,20%,4%)] font-semibold shadow-[0_4px_20px_hsl(175_85%_50%/0.3)] hover:shadow-[0_0_60px_hsl(175_85%_50%/0.2)] hover:scale-105 active:scale-100",
-        glow: "bg-transparent border border-primary text-primary hover:bg-primary/10 hover:shadow-[0_0_60px_hsl(175_85%_50%/0.2)]",
+        // Main call to action: solid pill in the text colour, so it stands out in both themes.
+        hero: "rounded-full bg-foreground text-background font-medium hover:bg-foreground/85 active:scale-[0.98]",
+        // Secondary call to action: quiet outlined pill.
+        glow: "rounded-full border border-border bg-background/40 text-foreground font-medium hover:border-foreground/40 hover:bg-secondary active:scale-[0.98]",
       },
       size: {
         default: "h-10 px-4 py-2",

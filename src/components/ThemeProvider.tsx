@@ -10,30 +10,31 @@ type ThemeProviderContextType = {
 
 const ThemeProviderContext = createContext<ThemeProviderContextType | undefined>(undefined);
 
+// The small script in index.html already put "light" or "dark" on <html>
+// before React started, so we read that instead of guessing again.
+const getInitialTheme = (): Theme =>
+  document.documentElement.classList.contains("light") ? "light" : "dark";
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
+  // Keep the class on <html> in sync with the current theme.
   useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem("theme") as Theme;
-    if (stored) {
-      setTheme(stored);
-    } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-      setTheme("light");
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
     const root = document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
+  }, [theme]);
 
+  // Only remember the theme when the visitor picks one themselves.
+  // Until then the site keeps following their system setting.
   const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage can be blocked in private mode. The toggle still works for this visit.
+    }
   };
 
   return (

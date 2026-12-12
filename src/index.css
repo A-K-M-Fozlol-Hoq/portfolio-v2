@@ -2,112 +2,119 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+/* Fonts are loaded with <link> tags in index.html, which is faster than a CSS @import. */
 
 @layer base {
   :root {
-    /* Light mode */
-    --background: 0 0% 100%;
-    --foreground: 220 20% 10%;
+    color-scheme: light;
 
-    --card: 220 15% 97%;
-    --card-foreground: 220 20% 10%;
+    /* Light theme: warm paper and ink */
+    --background: 40 23% 97%;
+    --foreground: 30 8% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 8% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover-foreground: 30 8% 9%;
 
-    --primary: 175 85% 35%;
+    --primary: 16 78% 44%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 20% 10%;
+    --secondary: 40 14% 93%;
+    --secondary-foreground: 30 8% 9%;
 
-    --muted: 220 15% 95%;
-    --muted-foreground: 215 15% 45%;
+    --muted: 40 14% 93%;
+    --muted-foreground: 30 5% 36%;
 
-    --accent: 175 85% 35%;
+    --accent: 16 78% 44%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 175 85% 35%;
+    --border: 35 12% 86%;
+    --input: 35 12% 86%;
+    --ring: 16 78% 44%;
 
     --radius: 0.75rem;
 
-    /* Custom design tokens - Light */
-    --gradient-primary: linear-gradient(135deg, hsl(175 85% 35%), hsl(190 90% 35%));
-    --gradient-glow: radial-gradient(ellipse at center, hsl(175 85% 35% / 0.1), transparent 70%);
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 15% 97%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(220 15% 98%), hsl(220 15% 95%));
-    
-    --shadow-glow: 0 0 60px hsl(175 85% 35% / 0.15);
-    --shadow-card: 0 10px 40px -10px hsl(220 50% 50% / 0.1);
-    --shadow-button: 0 4px 20px hsl(175 85% 35% / 0.2);
-    
-    --font-display: 'Outfit', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-
-    --sidebar-background: 220 15% 97%;
-    --sidebar-foreground: 220 20% 10%;
-    --sidebar-primary: 175 85% 35%;
+    --sidebar-background: 40 20% 96%;
+    --sidebar-foreground: 30 8% 9%;
+    --sidebar-primary: 16 78% 44%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 92%;
-    --sidebar-accent-foreground: 220 20% 10%;
-    --sidebar-border: 220 15% 88%;
-    --sidebar-ring: 175 85% 35%;
+    --sidebar-accent: 40 14% 93%;
+    --sidebar-accent-foreground: 30 8% 9%;
+    --sidebar-border: 35 12% 86%;
+    --sidebar-ring: 16 78% 44%;
   }
 
   .dark {
-    --background: 220 20% 4%;
-    --foreground: 210 20% 95%;
+    color-scheme: dark;
 
-    --card: 220 18% 8%;
-    --card-foreground: 210 20% 95%;
+    /* Dark theme: warm near-black and ivory */
+    --background: 30 6% 5%;
+    --foreground: 40 18% 92%;
 
-    --popover: 220 18% 8%;
-    --popover-foreground: 210 20% 95%;
+    --card: 30 5% 8%;
+    --card-foreground: 40 18% 92%;
 
-    --primary: 175 85% 50%;
-    --primary-foreground: 220 20% 4%;
+    --popover: 30 5% 8%;
+    --popover-foreground: 40 18% 92%;
 
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 210 20% 95%;
+    --primary: 18 90% 60%;
+    --primary-foreground: 30 6% 5%;
 
-    --muted: 220 15% 12%;
-    --muted-foreground: 215 15% 55%;
+    --secondary: 30 4% 12%;
+    --secondary-foreground: 40 18% 92%;
 
-    --accent: 175 85% 50%;
-    --accent-foreground: 220 20% 4%;
+    --muted: 30 4% 12%;
+    --muted-foreground: 35 6% 62%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 20% 98%;
+    --accent: 18 90% 60%;
+    --accent-foreground: 30 6% 5%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 175 85% 50%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Custom design tokens - Dark */
-    --gradient-primary: linear-gradient(135deg, hsl(175 85% 50%), hsl(190 90% 45%));
-    --gradient-glow: radial-gradient(ellipse at center, hsl(175 85% 50% / 0.15), transparent 70%);
-    --gradient-hero: linear-gradient(180deg, hsl(220 20% 4%) 0%, hsl(220 18% 6%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(220 18% 10%), hsl(220 18% 7%));
-    
-    --shadow-glow: 0 0 60px hsl(175 85% 50% / 0.2);
-    --shadow-card: 0 10px 40px -10px hsl(220 50% 3% / 0.8);
-    --shadow-button: 0 4px 20px hsl(175 85% 50% / 0.3);
+    --border: 30 4% 17%;
+    --input: 30 4% 17%;
+    --ring: 18 90% 60%;
 
-    --sidebar-background: 220 18% 6%;
-    --sidebar-foreground: 210 20% 95%;
-    --sidebar-primary: 175 85% 50%;
-    --sidebar-primary-foreground: 220 20% 4%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 210 20% 95%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 175 85% 50%;
+    --sidebar-background: 30 5% 7%;
+    --sidebar-foreground: 40 18% 92%;
+    --sidebar-primary: 18 90% 60%;
+    --sidebar-primary-foreground: 30 6% 5%;
+    --sidebar-accent: 30 4% 12%;
+    --sidebar-accent-foreground: 40 18% 92%;
+    --sidebar-border: 30 4% 17%;
+    --sidebar-ring: 18 90% 60%;
   }
+}
+
+/*
+  One colour per company. Darker in light mode so text stays readable.
+  These sit outside @layer on purpose: the class names are built in code
+  (for example `tint-${venture.id}`), and Tailwind removes layered classes
+  it cannot find written out in full.
+*/
+.tint-edusprinta {
+  --tint: 158 64% 30%;
+}
+.tint-prooflet {
+  --tint: 262 52% 48%;
+}
+.tint-dmwing {
+  --tint: 212 80% 42%;
+}
+.dark .tint-edusprinta {
+  --tint: 158 58% 56%;
+}
+.dark .tint-prooflet {
+  --tint: 262 80% 76%;
+}
+.dark .tint-dmwing {
+  --tint: 212 92% 68%;
 }
 
 @layer base {
@@ -117,102 +124,57 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-display);
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
   }
 
-  code, pre {
-    font-family: var(--font-mono);
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Page width used by every section */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-10;
+  }
+
+  /* Small uppercase label above headings */
+  .eyebrow {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground;
   }
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+  /* Faint dot pattern that fades out towards the edges */
+  .bg-dots {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 20%, transparent 75%);
   }
-
-  .bg-gradient-primary {
-    background-image: var(--gradient-primary);
-  }
-
-  .bg-gradient-glow {
-    background-image: var(--gradient-glow);
-  }
-
-  .bg-gradient-hero {
-    background-image: var(--gradient-hero);
-  }
-
-  .bg-gradient-card {
-    background-image: var(--gradient-card);
-  }
-
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-
-  .shadow-button {
-    box-shadow: var(--shadow-button);
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
-  }
-
-  .animate-slide-up {
-    animation: slide-up 0.6s ease-out forwards;
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out forwards;
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-
-@keyframes slide-up {
-  from { 
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to { 
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -221,9 +183,10 @@
 
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--border));
-  border-radius: 4px;
+  border-radius: 999px;
+  border: 2px solid hsl(var(--background));
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground));
+  background: hsl(var(--muted-foreground) / 0.6);
 }

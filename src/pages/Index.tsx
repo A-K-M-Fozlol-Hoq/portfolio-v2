@@ -1,47 +1,29 @@
-import { Helmet } from "react-helmet-async";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Blog from "@/components/Blog";
 import Contact from "@/components/Contact";
+import EarlierWork from "@/components/EarlierWork";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+import Stack from "@/components/Stack";
+import Ventures from "@/components/Ventures";
 
+// The page title and description live in index.html, so search engines and
+// link previews can read them without running any JavaScript.
 const Index = () => {
   return (
     <>
-      <Helmet>
-        <title>A.K.M Fozlol Hoq | Full-Stack Developer & Founder</title>
-        <meta
-          name="description"
-          content="Full-Stack Developer specializing in MERN stack with 3+ years of experience. Founder of Edusprinta. Building scalable web applications and AI-powered products."
-        />
-        <meta
-          name="keywords"
-          content="A.K.M Fozlol Hoq, Full-Stack Developer, MERN Stack, React, Node.js, MongoDB, Software Engineer, Edusprinta, TopSlice"
-        />
-        <meta property="og:title" content="A.K.M Fozlol Hoq | Full-Stack Developer" />
-        <meta
-          property="og:description"
-          content="Full-Stack Developer specializing in MERN stack. Building scalable web applications and AI-powered products."
-        />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://akmfozlolhoq.dev" />
-      </Helmet>
-
+      <Navbar />
       <main className="min-h-screen bg-background">
-        <Navbar />
         <Hero />
+        <Ventures />
         <About />
+        <EarlierWork />
         <Experience />
-        <Projects />
-        <Skills />
-        <Blog />
+        <Stack />
         <Contact />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 };

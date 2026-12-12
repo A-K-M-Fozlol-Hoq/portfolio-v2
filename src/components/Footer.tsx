@@ -1,40 +1,34 @@
-import { Heart } from "lucide-react";
+import { profile, ventures } from "@/data/site";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-8 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Logo */}
-          <a
-            href="#"
-            className="font-mono text-lg font-bold text-gradient"
-          >
-            &lt;AKM /&gt;
-          </a>
+    <footer className="border-t border-border py-10">
+      <div className="container-page flex flex-col gap-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <p>
+          © {currentYear} {profile.name}
+        </p>
 
-          {/* Copyright */}
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
-            Built with <Heart size={14} className="text-primary" /> by A.K.M Fozlol Hoq
-            <span className="mx-2">•</span>
-            © {currentYear}
-          </p>
-
-          {/* Quick links */}
-          <div className="flex items-center gap-6">
-            {["About", "Projects", "Contact"].map((link) => (
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {ventures.map((venture) => (
+            <li key={venture.id}>
               <a
-                key={link}
-                href={`#${link.toLowerCase()}`}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                href={venture.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
               >
-                {link}
+                {venture.name}
               </a>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+          <li>
+            <a href="#top" className="transition-colors hover:text-foreground">
+              Back to top
+            </a>
+          </li>
+        </ul>
       </div>
     </footer>
   );

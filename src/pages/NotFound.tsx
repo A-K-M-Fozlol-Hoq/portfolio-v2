@@ -1,23 +1,24 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <main className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+        <p className="eyebrow">Error 404</p>
+        <h1 className="mt-5 font-display text-6xl leading-none md:text-8xl">Page not found</h1>
+        <p className="mx-auto mt-5 max-w-sm text-lg text-muted-foreground">
+          This page doesn't exist, or it has moved.
+        </p>
+        <Link
+          to="/"
+          className="mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[0.95rem] font-medium text-background transition-colors hover:bg-foreground/85"
+        >
+          <ArrowLeft size={16} />
+          Back to home
+        </Link>
       </div>
-    </div>
+    </main>
   );
 };
 
