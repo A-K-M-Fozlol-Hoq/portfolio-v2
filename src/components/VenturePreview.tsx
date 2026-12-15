@@ -171,7 +171,7 @@ const DmwingPreview = () => (
           Here's your link
         </p>
         <p className="rounded-2xl rounded-tr-sm border border-[hsl(var(--tint)/0.4)] bg-[hsl(var(--tint)/0.1)] px-3.5 py-2 font-mono text-xs text-[hsl(var(--tint))]">
-          dmwing.link/x9k2
+          dmwing.com/x9k2
         </p>
       </div>
     </div>
