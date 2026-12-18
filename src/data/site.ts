@@ -11,7 +11,7 @@ export const profile = {
   links: {
     linkedin: "https://www.linkedin.com/in/fozlol/",
     github: "https://github.com/A-K-M-Fozlol-Hoq",
-    facebook: "https://www.facebook.com/fozlol.hoq.75/",
+    facebook: "https://www.facebook.com/fazlul.hoque.me/",
   },
 };
 
